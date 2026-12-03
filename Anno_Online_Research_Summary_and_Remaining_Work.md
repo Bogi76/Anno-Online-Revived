@@ -1,4 +1,4 @@
-# Anno Online Server Emulator / Revival {#anno-online-server-emulator--revival}
+# Anno Online Server Emulator / Revival 
 
 ## Research summary and remaining work
 
@@ -10,7 +10,7 @@ unrecovered.
 
 ------------------------------------------------------------------------
 
-## 1. Project goal {#1-project-goal}
+## 1. Project goals
 
 Reconstruct enough of the original Anno Online infrastructure to run a
 compatible revival/emulator. The investigation has focused on
@@ -30,7 +30,7 @@ the complete protocol or prove that a server-side operation still works.
 
 ------------------------------------------------------------------------
 
-## 2. High-level status {#2-high-level-status}
+## 2. High-level status 
 
   Area                                  Status                                        What is known
   ------------------------------------- --------------------------------------------- ---------------------------------------------------------------------------------------------------
@@ -48,7 +48,7 @@ the complete protocol or prove that a server-side operation still works.
 
 ------------------------------------------------------------------------
 
-## 3. Steam launcher findings {#3-steam-launcher-findings}
+## 3. Steam launcher findings
 
 ### Distribution identifiers
 
@@ -147,7 +147,7 @@ Known Steam launcher hashes:
 
 ------------------------------------------------------------------------
 
-## 4. Standalone Uplay launcher findings {#4-standalone-uplay-launcher-findings}
+## 4. Standalone Uplay launcher findings 
 
 ### Installer and architecture
 
@@ -227,7 +227,7 @@ reconstructed.
 
 ------------------------------------------------------------------------
 
-## 5. Website login and launch findings {#5-website-login-and-launch-findings}
+## 5. Website login and launch findings 
 
 ### Recovered website API routes
 
@@ -268,7 +268,7 @@ Each body was 142 bytes and had SHA-256:
 These responses confirm neither successful authentication nor the normal
 response schema.
 
-### Login and launch behavior in `built.js` {#login-and-launch-behavior-in-builtjs}
+### Login and launch behavior in `built.js` 
 
 The recovered `built.js` contains:
 
@@ -341,7 +341,7 @@ it is **not confirmed as the actual game bootstrap**.
 
 ------------------------------------------------------------------------
 
-## 6. Archived website JavaScript and SPA findings {#6-archived-website-javascript-and-spa-findings}
+## 6. Archived website JavaScript and SPA findings 
 
 ### Common scripts recovered
 
@@ -422,7 +422,7 @@ differs. Verify the actual archived response and headers.
 
 ------------------------------------------------------------------------
 
-## 7. Website archive inventory and earlier searches {#7-website-archive-inventory-and-earlier-searches}
+## 7. Website archive inventory and earlier searches 
 
 -   The Wayback inventory contains 440 archived URLs: 423 on the English
     host and 17 on the root host.
@@ -440,7 +440,7 @@ differs. Verify the actual archived response and headers.
 
 ------------------------------------------------------------------------
 
-## 8. Confirmed architecture so far {#8-confirmed-architecture-so-far}
+## 8. Confirmed architecture so far 
 
 The evidence supports this broad launch architecture:
 
@@ -480,7 +480,7 @@ unknown.
 
 ------------------------------------------------------------------------
 
-## 9. Remaining work --- prioritized checklist {#9-remaining-work--prioritized-checklist}
+## 9. Remaining work --- prioritized checklist
 
 ### Priority 1: Finish launcher URL and bridge reconstruction
 
@@ -614,44 +614,9 @@ client. The Steam depot also did not contain a confirmed game client.
     internet.
 -   [ ] Document reproducible setup and test procedures.
 
-------------------------------------------------------------------------
+---------------------------------------------------------------------
 
-## 10. Immediate next actions {#10-immediate-next-actions}
-
-The next work session should focus on these concrete inputs:
-
-1.  Upload both launcher `js/languages.js` files.
-2.  Run the local search for `appScripts.php` and `steamScripts.php`
-    references and upload `AnnoOnline_Bridge_References.csv`.
-3.  Use the recovered language mappings and exact script paths to
-    construct targeted Wayback CDX queries.
-4.  Retrieve the platform integration scripts before broadening the
-    archive search.
-
-Suggested PowerShell search:
-
-``` powershell
-$patterns = @(
-    'appScripts\.php',
-    'steamScripts\.php',
-    'appSetLanguage',
-    'steamSetLanguage',
-    'setGameLayerState'
-)
-
-Get-ChildItem -Path . -Recurse -File |
-    Where-Object {
-        $_.Extension -in '.js', '.html', '.htm', '.php'
-    } |
-    Select-String -Pattern $patterns |
-    Select-Object Path, LineNumber, Line |
-    Export-Csv ".\AnnoOnline_Bridge_References.csv" `
-        -NoTypeInformation -Encoding UTF8
-```
-
-------------------------------------------------------------------------
-
-## 11. Evidence handling and working rules {#11-evidence-handling-and-working-rules}
+## 10. Evidence handling and working rule
 
 -   Preserve original files; analyze copies.
 -   Record source URL, Wayback timestamp, HTTP status, MIME type,
@@ -672,22 +637,3 @@ Get-ChildItem -Path . -Recurse -File |
     contain a dependency needed by the launch chain.
 
 ------------------------------------------------------------------------
-
-## 12. Bottom line {#12-bottom-line}
-
-The project has made meaningful progress on the **outer launch
-infrastructure**:
-
--   The Steam and standalone Uplay launchers are understood at the
-    structural level.
--   Their iframe parameters and two-way launcher bridge are confirmed.
--   The website\'s login/token/launch JavaScript and several historical
-    API routes are identified.
--   The missing platform integration scripts are now a concrete,
-    high-priority target.
-
-However, the central requirements for a playable revival are still
-outstanding: the actual game client/bootstrap, successful authentication
-semantics, game-server endpoints, and gameplay protocol. The immediate
-objective is to recover the platform integration scripts and trace the
-iframe launch chain all the way to the real client.
